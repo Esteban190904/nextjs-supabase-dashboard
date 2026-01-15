@@ -1,10 +1,10 @@
 import { supabase } from "@/lib/supabase";
 import AddTaskForm from "@/src/components/AddTaskForm";
 import TaskItem from "@/src/components/TaskItem";
-import { LayoutDashboard, CheckCircle2, ListTodo, Settings, User } from 'lucide-react'; // Iconos nuevos
+import { LayoutDashboard, CheckCircle2, ListTodo, Settings, User } from 'lucide-react'; 
 
 
-// 1. Convertimos el componente en async para poder hacer peticiones a la BD
+
 export default async function Home() {
   const { data: tasks } = await supabase
     .from('tasks')
@@ -18,7 +18,7 @@ export default async function Home() {
   return (
     <div className="flex min-h-screen bg-slate-50">
       
-      {/* 1. SIDEBAR (Barra Lateral) - Le da el aspecto de "App Profesional" */}
+      
       <aside className="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col">
         <div className="p-6">
           <h2 className="text-2xl font-bold text-blue-600 flex items-center gap-2">
@@ -51,18 +51,17 @@ export default async function Home() {
         </div>
       </aside>
 
-      {/* 2. CONTENIDO PRINCIPAL (Main) */}
       <main className="flex-1 p-8 overflow-y-auto">
         <div className="max-w-4xl mx-auto">
           
-          {/* Header Superior */}
+         
           <header className="flex justify-between items-end mb-8">
             <div>
               <h1 className="text-3xl font-bold text-slate-900">Hola, Esteban </h1>
               <p className="text-slate-500 mt-1">Aquí tienes tu agenda de hoy.</p>
             </div>
             
-            {/* Tarjetas de Estadísticas Rápidas */}
+           
             <div className="flex gap-4">
               <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm text-center min-w-[100px]">
                 <p className="text-xs text-slate-400 uppercase font-bold">Pendientes</p>
@@ -75,12 +74,12 @@ export default async function Home() {
             </div>
           </header>
 
-          {/* Formulario Integrado mejor visualmente */}
+         
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 mb-8">
             <AddTaskForm />
           </div>
 
-          {/* Lista de Tareas con Título de Sección */}
+          
           <div>
             <h3 className="text-lg font-bold text-slate-700 mb-4 flex items-center gap-2">
               <span className="w-2 h-8 bg-blue-500 rounded-full inline-block"></span>

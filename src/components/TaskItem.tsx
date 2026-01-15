@@ -131,7 +131,7 @@ export default function TaskItem({ task }: { task: Task }) {
             </button>
             <button onClick={() => setIsEditing(false)} className="p-2 text-slate-400 hover:bg-slate-100 rounded-lg transition-colors" title="Cancelar">
               <X size={18} />
-            </button>
+            </button>git init
           </>
         ) : (
           <>

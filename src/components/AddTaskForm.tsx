@@ -14,14 +14,14 @@ export default function AddTaskForm(){
         if (!title.trim()) return
 
         setLoading(true)
-        // En SQL: INSERT INTO tasks (title) VALUES('...')
+        
         const {error} = await supabase
         .from('tasks')
         .insert([{ title: title.trim() }])
 
         if (!error){
             setTitle('')
-            router.refresh() // Avisa a Next.js que los datos cambiaron y debe refrescar la lista
+            router.refresh() 
         }
 
         setLoading(false)
