@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
-// Importamos librerías visuales
+
 import { Trash2, Edit2, Check, X, Save } from 'lucide-react'
 import { toast } from 'sonner'
 import { motion } from 'framer-motion'
@@ -19,7 +19,7 @@ export default function TaskItem({ task }: { task: Task }) {
   const [newTitle, setNewTitle] = useState(task.title)
   const [isLoading, setIsLoading] = useState(false)
 
-  // ACTUALIZAR ESTADO (CHECKBOX)
+  
   const toggleStatus = async () => {
     setIsLoading(true)
     const { error } = await supabase
@@ -28,7 +28,7 @@ export default function TaskItem({ task }: { task: Task }) {
       .eq('id', task.id)
 
     if (!error) {
-      // 🎉 Feedback visual sutil (sin toast para esto, es muy frecuente)
+      
       router.refresh()
     } else {
       toast.error('Error al actualizar')
@@ -36,7 +36,7 @@ export default function TaskItem({ task }: { task: Task }) {
     setIsLoading(false)
   }
 
-  // GUARDAR EDICIÓN DE TEXTO
+  
   const handleSave = async () => {
     if (!newTitle.trim()) return
 
@@ -47,22 +47,22 @@ export default function TaskItem({ task }: { task: Task }) {
 
     if (!error) {
       setIsEditing(false)
-      toast.success('Tarea actualizada correctamente') // 🎉 Notificación Pro
+      toast.success('Tarea actualizada correctamente') 
       router.refresh()
     } else {
       toast.error('Error al guardar')
     }
   }
 
-  // BORRAR TAREA
+
   const deleteTask = async () => {
-    // Pregunta de confirmación nativa (simple pero efectiva)
+    
     if (!confirm('¿Estás seguro de borrar esta tarea?')) return;
 
     const { error } = await supabase.from('tasks').delete().eq('id', task.id)
 
     if (!error) {
-      toast.success('Tarea eliminada') // 🎉 Notificación Pro
+      toast.success('Tarea eliminada')
       router.refresh()
     } else {
       toast.error('Error al borrar')
@@ -79,15 +79,15 @@ export default function TaskItem({ task }: { task: Task }) {
 
   return (
     <motion.div 
-      layout // 👈 ¡Magia! Anima el reordenamiento de la lista automáticamente
-      initial={{ opacity: 0, y: 10 }} // Animación de entrada
+      layout 
+      initial={{ opacity: 0, y: 10 }} 
       animate={{ opacity: 1, y: 0 }}
       className={`group bg-white p-4 rounded-xl shadow-sm border transition-all duration-300 hover:shadow-md flex items-center justify-between gap-4 ${
         task.is_completed ? 'border-green-100 bg-green-50/30' : 'border-slate-200 hover:border-blue-300'
       }`}
     >
       <div className="flex items-center gap-4 flex-1">
-        {/* CHECKBOX ANIMADO */}
+       
         <button 
           onClick={toggleStatus}
           disabled={isLoading}
@@ -100,7 +100,7 @@ export default function TaskItem({ task }: { task: Task }) {
           {task.is_completed && <Check size={14} className="text-white" strokeWidth={4} />}
         </button>
         
-        {/* INPUT O TEXTO */}
+      
         {isEditing ? (
           <input 
             type="text"
@@ -122,7 +122,7 @@ export default function TaskItem({ task }: { task: Task }) {
         )}
       </div>
 
-      {/* ACCIONES (Iconos) */}
+    
       <div className="flex items-center gap-2 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
         {isEditing ? (
           <>
